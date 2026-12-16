@@ -1,0 +1,51 @@
+wild type: 14685 pairs with at least 3 observations, 863 responders, 147 stimulated neurons, 1523 wired pairs
+wiring names outside the atlas, skipped: 47
+
+1. AUROC, 0.5 = chance [95% interval, redrawing stimulated neurons]
+   distance (closer = more likely)    0.741 [0.718, 0.763]
+   any direct wiring                  0.582 [0.567, 0.596]
+   synapse + gap junction count       0.582 [0.567, 0.596]
+   two-step paths                     0.616 [0.591, 0.642]
+   number of observations             0.664 [0.623, 0.703]
+
+2. Share of pairs that respond
+   wired 14.6%  unwired 4.9%  ratio 2.99 [2.561, 3.465]
+   sixth 1, median distance 0.077: wired 25.5% (137/537)  unwired 13.1% (250/1911)
+   sixth 2, median distance 0.135: wired 15.2% (44/290)  unwired 7.3% (158/2157)
+   sixth 3, median distance 0.174: wired 5.1% (11/215)  unwired 4.5% (101/2232)
+   sixth 4, median distance 0.237: wired 4.9% (11/225)  unwired 2.4% (54/2223)
+   sixth 5, median distance 0.318: wired 3.7% (5/134)  unwired 2.2% (50/2313)
+   sixth 6, median distance 0.468: wired 11.5% (14/122)  unwired 1.2% (28/2326)
+   odds ratio, wired vs unwired:
+   same distance (20 bins)                                2.10 [1.748, 2.480]
+   same distance and observations                         2.09 [1.717, 2.538]
+   same distance and stimulated neuron                    2.07 [1.663, 2.629]
+   same distance and observations, no left/right partners 1.75 [1.407, 2.145]
+
+3. Does wiring add to distance? AUROC on stimulated neurons the model never saw
+   wiring matched by name     distance 0.7381  wiring 0.6194  both 0.7451  gain +0.0070 [0.002, 0.013]
+   package's combined table   distance 0.7381  wiring 0.6261  both 0.7452  gain +0.0071 [0.002, 0.013]
+
+4. Leaving out close pairs (atlas units)
+   distance >= 0     14685 pairs  distance 0.741  wired 0.582  two-step 0.616
+   distance >= 0.05  14136 pairs  distance 0.704  wired 0.563  two-step 0.595
+   distance >= 0.1   12786 pairs  distance 0.684  wired 0.562  two-step 0.580
+   distance >= 0.15  10005 pairs  distance 0.622  wired 0.541  two-step 0.538
+   distance >= 0.2    7420 pairs  distance 0.561  wired 0.559  two-step 0.548
+
+5. Same question with the worm-graph-dynamics recipe (AUROC inside each stimulated neuron, averaged;
+   every pair seen at least once; linear distance; leave one stimulated neuron out)
+   23384 pairs, 1117 responders, 156 stimulated neurons
+   package's combined table   distance 0.729  wiring 0.568  gain -0.0004 [-0.006, 0.007]  gain with two-step paths -0.0109 [-0.023, 0.002]
+   wiring matched by name     distance 0.729  wiring 0.568  gain -0.0004 [-0.006, 0.007]  gain with two-step paths -0.0119 [-0.025, 0.002]
+   same pairs, wired vs unwired at the same distance and stimulated neuron: odds ratio 2.00 [1.622, 2.443]
+   same recipe with log distance: distance 0.729  gain +0.0041 [-0.001, 0.010]
+
+6. Wild type and unc-31 on the same pairs
+   1937 pairs, 43 stimulated neurons, responders 180 and 84, median observations 10 and 4
+   the paper's calls: distance AUROC 0.721 and 0.622, gap +0.099
+     redrawing stimulated neurons [0.012, 0.190]
+     redrawing stimulated and responding neurons [-0.024, 0.243]
+   equal trials, top 6% by response size (1342 pairs): 0.705 and 0.726, gap -0.021 [-0.110, 0.076]
+
+wrote figure.png
